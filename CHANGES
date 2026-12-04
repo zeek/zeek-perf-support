@@ -1,3 +1,16 @@
+0.10.0-3 | 2026-12-04 13:01:43 +0100
+
+  * Drop build system workaround for now unsupported zeek-7 (Benjamin Bannier, Corelight)
+
+  * Fix incorrect declaration of asm files as C source (Benjamin Bannier, Corelight)
+
+    We seem to have relied on some undocumented behavior of some
+    <=cmake-3.25 here where declaring an asm source file C would lead to
+    "compile with C compiler" while newer CMake versions now correctly
+    interpret this as "compile as C file" which of course does not work.
+    Switch to the correct way to declare a asm file so we could bump
+    `cmake_minimum_required` which enables newer policies.
+
 0.10.0 | 2026-02-27 16:56:13 +0100
 
   * Use std::current_exception() and std::rethrow_exception() (Arne Welzel, Corelight)
