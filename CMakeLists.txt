@@ -2,7 +2,7 @@
 # Put required additional cmake functionality into plugin.cmake.
 cmake_minimum_required(VERSION 3.15.0 FATAL_ERROR)
 
-project(ZeekPluginPerfSupport)
+project(ZeekPluginPerfSupport CXX ASM)
 
 # Establish version numbers in config.h
 file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" VERSION LIMIT_COUNT 1)
@@ -44,7 +44,7 @@ zeek_plugin_end()
 #    VERSION
 # )
 
-set_source_files_properties(src/Trampoline.S PROPERTIES LANGUAGE C)
+set_source_files_properties(src/Trampoline.S PROPERTIES LANGUAGE ASM)
 
 # Set -fno-omit-frame-pointer on the target for this plugin, or the stack is
 # borked. Zeek also needs to be compiled that way. We set this as a file instead
