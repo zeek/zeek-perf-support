@@ -9,7 +9,7 @@ ZEEKPERFSUPPORT=1 zeek -O ZAM ./test.zeek > output 2>&1 &
 PID=$!
 wait $PID
 echo $?
-MAP_FN="/tmp/perf-${PID}.map"
+MAP_FN="$TMPDIR/perf-${PID}.map"
 
 if [ -f "${MAP_FN}" ]; then
     echo "PASS: found map file" >>output

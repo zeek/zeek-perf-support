@@ -2,7 +2,7 @@ Zeek PerfSupport
 ================
 
 Replaces `ScriptFunc` top-level bodies Stmts with a Stmt class that diverts execution
-through a trampoline (minimal JITing) and produces `/tmp/perf-<pid>.map` files.
+through a trampoline (minimal JITing) and produces `$TMPDIR/perf-<pid>.map` files.
 
 Not enabled by default. Run with:
 

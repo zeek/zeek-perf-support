@@ -6,7 +6,7 @@ set -eux
 ZEEKPERFSUPPORT=1 zeek -e 'event zeek_init() {}' &
 PID=$!
 wait $PID
-MAP_FN="/tmp/perf-${PID}.map"
+MAP_FN="$TMPDIR/perf-${PID}.map"
 
 if [ -f "${MAP_FN}" ]; then
     echo "PASS: found map file" >>output

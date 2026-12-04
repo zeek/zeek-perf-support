@@ -15,6 +15,7 @@
 #include <zeek/util.h>
 #include <cstdlib>
 #include <exception>
+#include <filesystem>
 #include <memory>
 #include <set>
 
@@ -154,11 +155,12 @@ std::pair<void*, size_t> mmap_trampoline_memory(size_t nbodies, size_t trampolin
 // Make trampoline memory executable.
 bool mmap_protect_trampoline_memory(void* addr, size_t sz) { return mprotect(addr, sz, PROT_EXEC | PROT_READ) == 0; }
 
-// Open a file named /tmp/perf-<pid>.map.
+// Open a file named $TMPDIR/perf-<pid>.map.
 //
 // https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/perf/Documentation/jit-interface.txt
 FILE* open_map_file() {
-    std::string fn = zeek::util::fmt("/tmp/perf-%d.map", getpid());
+    std::string fn =
+        zeek::util::fmt("%s/perf-%d.map", std::filesystem::temp_directory_path().string().c_str(), getpid());
     FILE* f = fopen(fn.c_str(), "w");
     if ( ! f ) {
         return nullptr;
